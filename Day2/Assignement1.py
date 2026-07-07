@@ -1,32 +1,34 @@
 import streamlit as st
 
-st.title("Simple Calculator")
+st.title("The Identity Echo Interface")
+st.write("Enter your name and message below, then click 'Transmit' to send it.")
 
-num1 = st.number_input("Enter First Number", value=0.0)
-num2 = st.number_input("Enter Second Number", value=0.0)
 
-operation = st.selectbox(
-    "Select Operation",
-    ["Addition", "Subtraction", "Multiplication", "Division"]
-)
+user_name = st.text_input("Enter your Name")
+user_message = st.text_input("Enter your Message")
 
-if st.button("Calculate"):
 
-    if operation == "Addition":
-        result = num1 + num2
+if st.button("Transmit"):
 
-    elif operation == "Subtraction":
-        result = num1 - num2
 
-    elif operation == "Multiplication":
-        result = num1 * num2
+    if user_name.strip() == "":
+        st.error("Please provide your name.")
 
-    elif operation == "Division":
-        if num2 == 0:
-            st.error("Cannot divide by zero!")
-        else:
-            result = num1 / num2
-            st.success(f"Result: {result}")
+    elif user_message.strip() == "":
+        st.warning("Please type a message to transmit.")
 
-    if operation != "Division":
-        st.success(f"Result: {result}")
+
+    else:
+        st.success(
+            f"Transmission successful! Greetings, {user_name}. "
+            f"We received your message: {user_message}"
+        )
+
+    
+        total_characters = len(user_message)
+        token_count = total_characters / 4
+
+        st.info(
+            f"System Check: Your message will consume approximately "
+            f"{token_count:.2f} tokens from our context window."
+        )
