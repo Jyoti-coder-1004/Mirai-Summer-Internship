@@ -1,4 +1,4 @@
-# 🤖 AI Summer Internship 2026
+🤖 AI Summer Internship 2026
 
 ## Mirai School of Technology
 
